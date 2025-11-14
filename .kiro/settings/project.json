@@ -1,0 +1,6 @@
+{
+  "name": "halloweenify-extension",
+  "language": "typescript",
+  "framework": "react",
+  "tooling": ["vite", "react", "tailwind", "prettier", "eslint"]
+}

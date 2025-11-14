@@ -1,0 +1,14 @@
+{
+  "name": "Pre-Write Validation",
+  "description": "Validate code quality before writing files",
+  "trigger": "before_write",
+  "enabled": true,
+  "actions": [
+    {
+      "type": "validate",
+      "description": "Ensure filenames follow kebab-case convention for consistency",
+      "pattern": "^[a-z0-9-]+\\.(ts|tsx|js|jsx|css|json)$",
+      "error_message": "Filenames should use kebab-case (lowercase with hyphens)"
+    }
+  ]
+}

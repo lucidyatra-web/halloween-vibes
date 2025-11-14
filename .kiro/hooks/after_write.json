@@ -1,0 +1,15 @@
+{
+  "name": "Post-Write Validation",
+  "description": "Validate files after writing",
+  "trigger": "after_write",
+  "enabled": false,
+  "filters": {
+    "file_patterns": ["src/**/*.tsx", "src/**/*.ts"]
+  },
+  "actions": [
+    {
+      "type": "notify",
+      "message": "File written successfully"
+    }
+  ]
+}

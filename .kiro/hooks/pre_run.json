@@ -1,0 +1,19 @@
+{
+  "name": "Project Context Injection",
+  "description": "Inject Halloweenify project context and enforce modular architecture before any code generation",
+  "trigger": "pre_run",
+  "enabled": true,
+  "actions": [
+    {
+      "type": "prepend_instructions",
+      "content": "You are working on Halloweenify, a Chrome extension that transforms websites into premium Halloween-themed experiences.\n\nPROJECT STRUCTURE:\n- src/popup/ - React popup UI components\n- src/content/ - Content scripts for web pages\n- src/background/ - Service worker for background tasks\n- src/shared/ - Shared utilities (messaging, storage)\n- src/types/ - TypeScript type definitions\n- src/styles/ - Global styles\n\nKEY CONSTRAINTS:\n- Use React + TypeScript with strict typing\n- Split UI into small, focused components (max 150 lines)\n- Follow the Halloween design system (Pumpkin Orange #FF6A00, Midnight Purple #1B0B2E, etc.)\n- Ensure 4.5:1 color contrast minimum\n- Use Framer Motion for animations with reduced-motion support\n- All sounds must be user-controlled, no autoplay\n- Keep content script under 100KB gzipped\n- Prefer transform/opacity animations, but CPU animations acceptable for non-critical UI\n- Add proper ARIA labels and keyboard navigation\n- Format with Prettier and lint with ESLint\n\nBefore writing any code, consider:\n1. Can this be split into smaller components?\n2. Does this meet accessibility standards?\n3. Is this performance-optimized?\n4. Does this follow the design system?"
+    },
+    {
+      "type": "inject_context",
+      "files": [
+        ".kiro/steering/architecture.md",
+        ".kiro/steering/design-system.md"
+      ]
+    }
+  ]
+}

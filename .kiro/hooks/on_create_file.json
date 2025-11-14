@@ -1,0 +1,15 @@
+{
+  "name": "File Header Injection",
+  "description": "Add author header to all newly created TypeScript/JavaScript files",
+  "trigger": "on_create_file",
+  "enabled": true,
+  "filters": {
+    "file_patterns": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"]
+  },
+  "actions": [
+    {
+      "type": "prepend_content",
+      "content": "/**\n * Halloweenify Chrome Extension\n * Author: Deepak Singh\n * License: MIT 2025\n */\n\n"
+    }
+  ]
+}

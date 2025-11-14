@@ -1,0 +1,26 @@
+{
+  "name": "Post-Run Quality Check",
+  "description": "Auto-format and validate code after generation",
+  "trigger": "post_run",
+  "enabled": true,
+  "actions": [
+    {
+      "type": "run_command",
+      "description": "Format code with Prettier",
+      "command": "npm run format",
+      "continue_on_error": true
+    },
+    {
+      "type": "run_command",
+      "description": "Lint and auto-fix issues",
+      "command": "npm run lint -- --fix",
+      "continue_on_error": true
+    },
+    {
+      "type": "validate",
+      "description": "Verify TypeScript compilation",
+      "command": "npx tsc --noEmit",
+      "continue_on_error": true
+    }
+  ]
+}
