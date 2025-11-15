@@ -1,5 +1,5 @@
 /**
- * Generate professional extension icons
+ * Generate Halloween-themed extension icons with pumpkin motif
  */
 import { createCanvas } from 'canvas';
 import fs from 'fs';
@@ -9,58 +9,106 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Premium gradient colors (inspired by Apple, Google, Uber)
+// Halloween color palette
 const colors = {
-  primary: '#667eea',    // Purple
-  secondary: '#764ba2',  // Deep purple
-  accent: '#f093fb',     // Pink
-  highlight: '#4facfe'   // Blue
+  pumpkin: '#FF6A00',      // Pumpkin Orange
+  ember: '#FF3B00',        // Ember (darker orange)
+  midnight: '#1B0B2E',     // Midnight Purple
+  ghostly: '#FDE9FF',      // Ghostly Glow
+  poison: '#7AF59A',       // Poison Green
+  stem: '#4A7C59'          // Pumpkin stem green
 };
 
 function generateIcon(size) {
   const canvas = createCanvas(size, size);
   const ctx = canvas.getContext('2d');
 
-  // Create gradient background
-  const gradient = ctx.createLinearGradient(0, 0, size, size);
-  gradient.addColorStop(0, colors.primary);
-  gradient.addColorStop(0.5, colors.secondary);
-  gradient.addColorStop(1, colors.accent);
-
-  // Draw rounded rectangle background
+  // Create midnight purple background with rounded corners
   const radius = size * 0.2;
-  ctx.fillStyle = gradient;
+  ctx.fillStyle = colors.midnight;
   roundRect(ctx, 0, 0, size, size, radius);
   ctx.fill();
-
-  // Add subtle shine effect
-  const shine = ctx.createLinearGradient(0, 0, 0, size * 0.5);
-  shine.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
-  shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = shine;
-  roundRect(ctx, 0, 0, size, size, radius);
-  ctx.fill();
-
-  // Draw icon symbol (lightning bolt for "fast")
-  ctx.fillStyle = '#ffffff';
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
-  ctx.shadowBlur = size * 0.05;
-  ctx.shadowOffsetY = size * 0.02;
 
   const centerX = size / 2;
-  const centerY = size / 2;
-  const scale = size / 100;
+  const centerY = size / 2 + size * 0.05; // Slightly lower for pumpkin
+  const pumpkinRadius = size * 0.35;
 
-  // Lightning bolt path
+  // Draw pumpkin body with solid color (better compression)
+  ctx.fillStyle = colors.pumpkin;
   ctx.beginPath();
-  ctx.moveTo(centerX + 8 * scale, centerY - 25 * scale);
-  ctx.lineTo(centerX - 5 * scale, centerY + 5 * scale);
-  ctx.lineTo(centerX + 5 * scale, centerY + 5 * scale);
-  ctx.lineTo(centerX - 8 * scale, centerY + 25 * scale);
-  ctx.lineTo(centerX + 15 * scale, centerY - 5 * scale);
-  ctx.lineTo(centerX + 5 * scale, centerY - 5 * scale);
+  ctx.arc(centerX, centerY, pumpkinRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Add subtle shading on bottom
+  ctx.fillStyle = colors.ember;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY + pumpkinRadius * 0.3, pumpkinRadius * 0.8, 0, Math.PI);
+  ctx.fill();
+
+  // Add pumpkin ridges (vertical lines) - only for larger icons
+  if (size >= 48) {
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+    ctx.lineWidth = Math.max(1, size * 0.015);
+    ctx.lineCap = 'round';
+
+    // Left ridge
+    ctx.beginPath();
+    ctx.moveTo(centerX - pumpkinRadius * 0.5, centerY - pumpkinRadius * 0.7);
+    ctx.quadraticCurveTo(
+      centerX - pumpkinRadius * 0.5, centerY,
+      centerX - pumpkinRadius * 0.5, centerY + pumpkinRadius * 0.7
+    );
+    ctx.stroke();
+
+    // Right ridge
+    ctx.beginPath();
+    ctx.moveTo(centerX + pumpkinRadius * 0.5, centerY - pumpkinRadius * 0.7);
+    ctx.quadraticCurveTo(
+      centerX + pumpkinRadius * 0.5, centerY,
+      centerX + pumpkinRadius * 0.5, centerY + pumpkinRadius * 0.7
+    );
+    ctx.stroke();
+  }
+
+  // Draw pumpkin stem
+  const stemWidth = size * 0.08;
+  const stemHeight = size * 0.12;
+  ctx.fillStyle = colors.stem;
+  ctx.beginPath();
+  ctx.moveTo(centerX - stemWidth / 2, centerY - pumpkinRadius);
+  ctx.lineTo(centerX - stemWidth / 3, centerY - pumpkinRadius - stemHeight);
+  ctx.lineTo(centerX + stemWidth / 3, centerY - pumpkinRadius - stemHeight);
+  ctx.lineTo(centerX + stemWidth / 2, centerY - pumpkinRadius);
   ctx.closePath();
   ctx.fill();
+
+  // Draw spooky face (jack-o-lantern)
+  ctx.fillStyle = colors.midnight;
+  
+  // Left eye (triangle)
+  const eyeSize = size * 0.08;
+  ctx.beginPath();
+  ctx.moveTo(centerX - pumpkinRadius * 0.4, centerY - eyeSize * 0.5);
+  ctx.lineTo(centerX - pumpkinRadius * 0.4 - eyeSize, centerY + eyeSize);
+  ctx.lineTo(centerX - pumpkinRadius * 0.4 + eyeSize, centerY + eyeSize);
+  ctx.closePath();
+  ctx.fill();
+
+  // Right eye (triangle)
+  ctx.beginPath();
+  ctx.moveTo(centerX + pumpkinRadius * 0.4, centerY - eyeSize * 0.5);
+  ctx.lineTo(centerX + pumpkinRadius * 0.4 - eyeSize, centerY + eyeSize);
+  ctx.lineTo(centerX + pumpkinRadius * 0.4 + eyeSize, centerY + eyeSize);
+  ctx.closePath();
+  ctx.fill();
+
+  // Spooky smile (curved)
+  ctx.lineWidth = Math.max(2, size * 0.035);
+  ctx.strokeStyle = colors.midnight;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(centerX, centerY + pumpkinRadius * 0.2, pumpkinRadius * 0.4, 0.2, Math.PI - 0.2);
+  ctx.stroke();
 
   return canvas;
 }
@@ -79,8 +127,8 @@ function roundRect(ctx, x, y, width, height, radius) {
   ctx.closePath();
 }
 
-// Generate icons
-const sizes = [16, 48, 128];
+// Generate icons in required sizes
+const sizes = [16, 48, 128, 256];
 const iconsDir = path.join(__dirname, '..', 'icons');
 
 if (!fs.existsSync(iconsDir)) {
@@ -89,10 +137,11 @@ if (!fs.existsSync(iconsDir)) {
 
 sizes.forEach(size => {
   const canvas = generateIcon(size);
-  const buffer = canvas.toBuffer('image/png');
+  const buffer = canvas.toBuffer('image/png', { compressionLevel: 9 });
   const filename = path.join(iconsDir, `${size}.png`);
   fs.writeFileSync(filename, buffer);
-  console.log(`✅ Generated ${size}x${size} icon`);
+  const fileSizeKB = (buffer.length / 1024).toFixed(2);
+  console.log(`✅ Generated ${size}x${size} icon (${fileSizeKB} KB)`);
 });
 
-console.log('🎉 All icons generated successfully!');
+console.log('🎃 All Halloween-themed icons generated successfully!');

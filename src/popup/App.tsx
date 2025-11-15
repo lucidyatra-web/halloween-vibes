@@ -1,192 +1,167 @@
 import { useState, useEffect } from 'react'
-import { sendMessageToActiveTab, sendMessageToBackground } from '../shared/messaging'
+import { ThemeProvider, useHalloweenTheme } from '../shared/theme/ThemeProvider'
+import { HalloweenToggle } from './components/HalloweenToggle'
+import { soundPlayer, CRITICAL_SOUNDS } from '../shared/sound/SoundPlayer'
 
-export default function App() {
-  const [count, setCount] = useState(0)
-  const [tabUrl, setTabUrl] = useState<string>('')
-  const [isLoading, setIsLoading] = useState(false)
-  const [notification, setNotification] = useState<{ type: 'success' | 'error', message: string } | null>(null)
+function AppContent() {
+  const { isEnabled: isThemeEnabled } = useHalloweenTheme()
+  const [soundEnabled, setSoundEnabled] = useState(false)
 
+  // Initialize sound state from storage and preload critical sounds
   useEffect(() => {
-    if (typeof chrome !== 'undefined' && chrome.tabs) {
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        if (tabs[0]?.url) {
-          setTabUrl(tabs[0].url)
+    const initSound = async () => {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage) {
+          const result = await chrome.storage.sync.get('halloween:sound:enabled')
+          const enabled = result['halloween:sound:enabled'] ?? false
+          setSoundEnabled(enabled)
+          soundPlayer.setEnabled(enabled)
+          
+          // Preload critical sounds for instant playback (lazy load ambient sounds)
+          await soundPlayer.preload(CRITICAL_SOUNDS)
         }
-      })
-    } else {
-      setTabUrl('Dev mode - Load as extension to see tab URL')
+      } catch (error) {
+        console.error('Failed to load sound preference:', error)
+      }
     }
+    initSound()
   }, [])
 
-  const showNotification = (type: 'success' | 'error', message: string) => {
-    setNotification({ type, message })
-    setTimeout(() => setNotification(null), 3000)
-  }
-
-  const handleHighlightPage = async () => {
-    if (typeof chrome === 'undefined' || !chrome.tabs) {
-      showNotification('error', 'Load as Chrome extension to use this feature')
-      return
-    }
+  // Toggle sound on/off
+  const handleSoundToggle = async () => {
+    const newState = !soundEnabled
+    setSoundEnabled(newState)
+    soundPlayer.setEnabled(newState)
     
-    setIsLoading(true)
-    try {
-      await sendMessageToActiveTab({
-        type: 'HIGHLIGHT_PAGE',
-        payload: { color: '#667eea' }
-      })
-      showNotification('success', 'Page highlighted successfully!')
-    } catch (error) {
-      const errorMsg = (error as Error).message
-      if (errorMsg.includes('Could not establish connection')) {
-        showNotification('error', 'Please refresh the page and try again')
-      } else {
-        showNotification('error', 'Failed to highlight page')
+    // Save to storage
+    if (typeof chrome !== 'undefined' && chrome.storage) {
+      try {
+        await chrome.storage.sync.set({ 'halloween:sound:enabled': newState })
+      } catch (error) {
+        console.error('Failed to save sound preference:', error)
       }
-    } finally {
-      setIsLoading(false)
     }
   }
-
-  const handlePingBackground = async () => {
-    if (typeof chrome === 'undefined' || !chrome.runtime) {
-      showNotification('error', 'Load as Chrome extension to use this feature')
-      return
-    }
-    
-    setIsLoading(true)
-    try {
-      const response = await sendMessageToBackground({ type: 'PING' })
-      showNotification('success', `Background responded: ${response.type}`)
-    } catch (error) {
-      showNotification('error', 'Failed to ping background')
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  const isExtensionContext = typeof chrome !== 'undefined' && chrome.runtime?.id
 
   return (
-    <div className="w-[420px] min-h-[500px] bg-gradient-to-br from-luxury-light via-white to-primary-50 relative overflow-hidden">
+    <div className={`w-[400px] h-[550px] relative overflow-hidden transition-colors duration-300 ${
+      isThemeEnabled 
+        ? 'bg-midnight' 
+        : 'bg-gradient-to-br from-luxury-light via-white to-primary-50'
+    }`}>
+      {/* Screen reader announcements for theme status */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      >
+        {isThemeEnabled ? 'Halloween theme enabled' : 'Halloween theme disabled'}
+      </div>
+
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-luxury opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-accent opacity-10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
       
-      <div className="relative z-10 p-6 space-y-5">
-        {/* Notification Toast */}
-        {notification && (
-          <div className={`absolute top-4 left-4 right-4 p-3 rounded-xl shadow-luxury-lg backdrop-blur-sm animate-slide-down ${
-            notification.type === 'success' 
-              ? 'bg-green-500/90 text-white' 
-              : 'bg-red-500/90 text-white'
-          }`}>
-            <p className="text-sm font-medium">{notification.message}</p>
-          </div>
-        )}
-
-        {/* Dev Mode Badge */}
-        {!isExtensionContext && (
-          <div className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-xl p-3 shadow-luxury">
-            <p className="text-xs font-semibold text-white flex items-center gap-2">
-              <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
-              Dev Mode: Load as extension to test features
-            </p>
-          </div>
-        )}
-
+      <div className="relative z-10 p-6 space-y-6">
         {/* Header with Logo */}
-        <div className="text-center pt-2">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-luxury rounded-2xl shadow-luxury mb-3">
-            <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" />
-            </svg>
+        <div className="text-center">
+          <div className="relative inline-block">
+            <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl shadow-luxury mb-4 transition-all duration-300 ${
+              isThemeEnabled 
+                ? 'bg-gradient-to-br from-pumpkin to-ember' 
+                : 'bg-gradient-luxury'
+            }`}>
+              <span className="text-5xl">{isThemeEnabled ? '🎃' : '👻'}</span>
+            </div>
+            {/* BETA Badge */}
+            <div className={`absolute -top-1 -right-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider shadow-lg transition-all duration-300 ${
+              isThemeEnabled
+                ? 'bg-poison text-midnight border border-poison/50'
+                : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+            }`}>
+              BETA
+            </div>
           </div>
-          <h1 className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent mb-1">
+          <h1 className={`text-3xl font-bold mb-2 transition-colors duration-300 ${
+            isThemeEnabled 
+              ? 'text-ghostly font-heading' 
+              : 'bg-gradient-luxury bg-clip-text text-transparent'
+          }`}>
             Halloween Vibes
           </h1>
-          <p className="text-xs text-gray-500 font-medium">
-            Modern Chrome Extension Boilerplate
+          <p className={`text-sm font-medium transition-colors duration-300 ${
+            isThemeEnabled ? 'text-ghostly/70' : 'text-gray-500'
+          }`}>
+            {isThemeEnabled ? 'Spooky Mode Activated 🦇' : 'Transform any website into Halloween'}
           </p>
         </div>
 
-        {/* Current Tab Card */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-luxury border border-gray-100">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <h2 className="text-xs font-bold text-gray-700 uppercase tracking-wide">Active Tab</h2>
-          </div>
-          <p className="text-xs text-gray-600 break-all leading-relaxed">
-            {tabUrl || 'Loading...'}
-          </p>
-        </div>
-
-        {/* Counter Card */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-5 shadow-luxury border border-gray-100">
-          <h2 className="text-xs font-bold text-gray-700 uppercase tracking-wide mb-4">Counter Demo</h2>
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <div className="text-4xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
-                {count}
-              </div>
-              <p className="text-xs text-gray-500 mt-1">Current value</p>
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setCount(count - 1)}
-                className="w-12 h-12 bg-gray-100 hover:bg-gray-200 rounded-xl text-gray-700 font-bold text-xl transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm"
-              >
-                −
-              </button>
-              <button
-                onClick={() => setCount(count + 1)}
-                className="w-12 h-12 bg-gradient-luxury hover:opacity-90 rounded-xl text-white font-bold text-xl transition-all duration-200 hover:scale-105 active:scale-95 shadow-luxury"
-              >
-                +
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="space-y-3">
-          <button
-            onClick={handleHighlightPage}
-            disabled={isLoading}
-            className="w-full px-5 py-3.5 bg-gradient-luxury hover:opacity-90 text-white rounded-xl font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-luxury disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-          >
-            {isLoading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-            ) : (
-              <>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-                Highlight Page
-              </>
-            )}
-          </button>
+        {/* Halloween Toggle */}
+        <div className="flex flex-col items-center gap-4">
+          <HalloweenToggle />
           
+          {/* Sound Toggle */}
           <button
-            onClick={handlePingBackground}
-            disabled={isLoading}
-            className="w-full px-5 py-3.5 bg-white hover:bg-gray-50 text-gray-700 rounded-xl font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-luxury border border-gray-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            onClick={handleSoundToggle}
+            className={`
+              px-6 py-3 rounded-xl font-medium text-sm
+              transition-all duration-300
+              focus:outline-none focus:ring-2 focus:ring-poison focus:ring-offset-2
+              hover:scale-105 active:scale-95
+              flex items-center gap-2
+              ${isThemeEnabled 
+                ? 'bg-foggy text-ghostly hover:bg-foggy/80 focus:ring-offset-midnight' 
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-offset-white'
+              }
+            `}
+            aria-label={`Sound ${soundEnabled ? 'enabled' : 'disabled'}. Click to ${soundEnabled ? 'mute' : 'unmute'}`}
+            aria-pressed={soundEnabled}
+            title={`${soundEnabled ? 'Mute' : 'Unmute'} sounds`}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            Ping Background
+            <span className="text-xl" aria-hidden="true">{soundEnabled ? '🔊' : '🔇'}</span>
+            <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
           </button>
+        </div>
+
+        {/* Info Card */}
+        <div className={`rounded-2xl p-5 shadow-luxury border transition-all duration-300 ${
+          isThemeEnabled 
+            ? 'bg-foggy/50 backdrop-blur-sm border-foggy' 
+            : 'bg-white/80 backdrop-blur-sm border-gray-100'
+        }`}>
+          <h2 className={`text-sm font-bold mb-3 transition-colors duration-300 ${
+            isThemeEnabled ? 'text-ghostly' : 'text-gray-700'
+          }`}>
+            {isThemeEnabled ? '🎃 Theme Active' : '✨ Ready to Spookify'}
+          </h2>
+          <p className={`text-xs leading-relaxed transition-colors duration-300 ${
+            isThemeEnabled ? 'text-ghostly/80' : 'text-gray-600'
+          }`}>
+            {isThemeEnabled 
+              ? 'Your current page is now in Halloween mode! Toggle off to return to normal.'
+              : 'Click "Enable Halloween" above to transform the current page with spooky colors and effects.'}
+          </p>
         </div>
 
         {/* Footer */}
-        <div className="text-center pt-2">
-          <p className="text-xs text-gray-400 font-medium">
-            Press F12 to open DevTools
+        <div className="text-center pb-2">
+          <p className={`text-xs font-medium transition-colors duration-300 ${
+            isThemeEnabled ? 'text-ghostly/50' : 'text-gray-400'
+          }`}>
+            Made with ❤️ for Kiroween
           </p>
         </div>
       </div>
     </div>
+  )
+}
+
+// Main App component wrapped with ThemeProvider
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   )
 }

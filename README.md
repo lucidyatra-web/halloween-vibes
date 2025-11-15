@@ -1,364 +1,172 @@
-# Halloween Vibes
+# 🎃 Halloween Vibes - Kiroween Edition
 
-> A modern Chrome extension boilerplate with premium UI design, React, TypeScript, Vite, and Tailwind CSS.
+> Transform any website into a spooky Halloween experience! 👻
 
-Build professional Chrome extensions with a beautiful, production-ready foundation.
+[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0--beta-purple.svg)](package.json)
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-green.svg)](manifest.json)
 
-## ✨ Highlights
+## ✨ Features
 
-- 🎨 **Premium UI Design** - Luxury gradients inspired by Apple, Google, Uber
-- 🎯 **Professional Icons** - Auto-generated high-quality icons
-- 🌈 **Modern Color Palette** - Purple, pink, and luxury themes
-- 🔔 **Toast Notifications** - Beautiful feedback system
-- ⚡ **Loading States** - Smooth spinners and animations
-- 📚 **Clean Documentation** - Essential guides only
-- 🎨 **Design System** - Reusable design tokens
+### 🎨 Visual Effects
+- **Halloween Theme Overlay** - Spooky decorations without breaking website layouts
+- **Floating Decorations** - Pumpkins, ghosts, bats, spiders, and autumn leaves
+- **Spider Webs** - Creepy webs in all four corners
+- **Flying Witch** - Witch on broomstick flying across the screen
+- **Custom Cursors** - Pumpkin cursor with ghost hover effect
 
-## 🚀 Features
+### 🔊 Sound System
+- **Ambient Sounds** - Dark atmospheric background music
+- **Jump Scare Sounds** - Screams, whispers, and mirror cracks
+- **User-Controlled** - Toggle sounds on/off (OFF by default)
+- **Tab-Aware** - Automatically pauses when switching tabs
 
-- ⚡ **Vite** - Lightning-fast HMR and build
-- ⚛️ **React 18** - Modern React with hooks
-- 🎨 **Tailwind CSS** - Utility-first styling with luxury design tokens
-- 📘 **TypeScript** - Full type safety
-- 🔧 **Manifest V3** - Latest Chrome extension standard
-- 🎯 **Content Scripts** - Inject code into web pages
-- 🔄 **Service Worker** - Background processing
-- 💬 **Message Passing** - Communication between components
-- 🧪 **Vitest** - Fast unit testing
-- 🎨 **Premium Design System** - Professional UI components and patterns
+### 👻 Jump Scares (Every 20 seconds)
+1. **Flying Skull** - Screaming skull flies across the top of screen
+2. **Peeking Zombie** - Zombie peeks from the side with head shake
+3. **Bloody Mary** - Glass crack effect with blood writing messages
 
-## 📁 Project Structure
+### 🎯 Smart Features
+- **Overlay Mode** - Preserves original website colors and layout
+- **Per-Tab Audio** - Each tab has independent sound control
+- **Autoplay Compliance** - Respects browser autoplay policies
+- **Accessibility** - WCAG AA compliant contrast ratios
+- **Performance Optimized** - <10MB memory, <50ms injection time
 
-```
-chrome-extension-boilerplate/
-├── src/
-│   ├── popup/              # Extension popup UI (React app)
-│   │   ├── App.tsx         # Main popup component
-│   │   └── main.tsx        # Popup entry point
-│   │
-│   ├── content/            # Content scripts (injected into web pages)
-│   │   └── content.ts      # Main content script
-│   │
-│   ├── background/         # Service worker (background tasks)
-│   │   └── service-worker.ts
-│   │
-│   ├── shared/             # Shared utilities and types
-│   │   ├── messaging.ts    # Message passing helpers
-│   │   └── storage.ts      # Chrome storage helpers
-│   │
-│   └── types/              # TypeScript type definitions
-│       └── index.ts
-│
-├── public/                 # Static assets
-│   └── icons/              # Extension icons
-│
-├── index.html              # Popup HTML template
-├── manifest.json           # Extension manifest
-├── vite.config.ts          # Vite configuration
-├── tailwind.config.js      # Tailwind configuration
-└── package.json
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ and npm
+- Google Chrome browser
+
+### Installation
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/yourusername/halloween-vibes.git
+cd halloween-vibes
 ```
 
-## 🎯 Component Overview
+2. **Install dependencies**
+```bash
+npm install
+```
 
-### 1. **Popup** (`src/popup/`)
-The UI that appears when users click the extension icon in the toolbar.
-- Built with React
-- Styled with Tailwind CSS
-- Can communicate with content scripts and service worker
+3. **Build the extension**
+```bash
+npm run build
+```
 
-### 2. **Content Script** (`src/content/`)
-JavaScript that runs in the context of web pages.
-- Can access and modify the DOM
-- Isolated from page scripts
-- Communicates via message passing
+4. **Load in Chrome**
+   - Open Chrome and go to `chrome://extensions/`
+   - Enable "Developer mode" (top right)
+   - Click "Load unpacked"
+   - Select the `dist` folder
 
-### 3. **Service Worker** (`src/background/`)
-Background script that handles events and long-running tasks.
-- Manages extension lifecycle
-- Handles browser events
-- Coordinates between popup and content scripts
+## 🛠️ Development
 
-## 🛠️ Quick Start
+### Available Scripts
 
 ```bash
-# 1. Install dependencies
-npm install
+# Development build with watch mode
+npm run dev
 
-# 2. Build the extension
+# Production build
 npm run build
 
-# 3. Load in Chrome
-# - Open chrome://extensions/
-# - Enable "Developer mode"
-# - Click "Load unpacked"
-# - Select the "dist" folder
+# Run tests
+npm test
 
-# 4. Start developing
-npm run dev  # For UI development
-npm run build  # For testing features
+# Lint code
+npm run lint
+
+# Format code
+npm run format
 ```
 
-### Available Commands
+### Project Structure
 
-```bash
-npm run dev        # Start dev server (UI development)
-npm run build      # Build extension (feature testing)
-npm run typecheck  # Check TypeScript types
-npm test           # Run tests
-npm run zip        # Create distribution ZIP
+```
+halloween-vibes/
+├── src/
+│   ├── popup/              # Extension popup UI
+│   │   ├── App.tsx        # Main popup component
+│   │   └── components/    # Popup components
+│   ├── content/           # Content scripts
+│   │   ├── content.ts     # Main content script
+│   │   └── themeInjector.ts # Theme injection logic
+│   ├── background/        # Service worker
+│   ├── shared/            # Shared utilities
+│   │   ├── storage/       # Chrome storage manager
+│   │   ├── sound/         # Sound player
+│   │   └── theme/         # Theme provider
+│   └── styles/            # Global styles
+├── public/
+│   └── sounds/            # Halloween sound effects
+├── icons/                 # Extension icons
+└── manifest.json          # Extension manifest
+
 ```
 
-## 🎨 Customization
+## 🎨 Tech Stack
 
-### Change Extension Name & Branding
+- **Framework**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Storage**: Chrome Storage API
+- **Audio**: Web Audio API
 
-Edit `manifest.json`:
-```json
-{
-  "name": "Your Extension Name",
-  "description": "Your extension description"
-}
-```
+## 🎃 How It Works
 
-### Customize Colors
-
-Edit `tailwind.config.js`:
-```js
-colors: {
-  primary: {
-    500: '#YOUR_COLOR',
-  }
-}
-```
-
-### Regenerate Icons
-
-Modify colors in `scripts/generate-icons.js`, then run:
-```bash
-npm run generate-icons
-```
-
-## 📝 How to Use This Boilerplate
-
-### Adding Popup UI Features
-
-Edit `src/popup/App.tsx`:
-
-```tsx
-export default function App() {
-  const handleClick = async () => {
-    // Send message to content script
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    chrome.tabs.sendMessage(tab.id!, { type: 'DO_SOMETHING' });
-  };
-
-  return (
-    <div className="p-4">
-      <button onClick={handleClick}>Click Me</button>
-    </div>
-  );
-}
-```
-
-### Modifying Web Pages (Content Script)
-
-Edit `src/content/content.ts`:
-
-```typescript
-// Listen for messages from popup
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'DO_SOMETHING') {
-    // Modify the page
-    document.body.style.backgroundColor = 'lightblue';
-    sendResponse({ success: true });
-  }
-  return true;
-});
-```
-
-### Background Tasks (Service Worker)
-
-Edit `src/background/service-worker.ts`:
-
-```typescript
-// Listen for extension installation
-chrome.runtime.onInstalled.addListener(() => {
-  console.log('Extension installed!');
-});
-
-// Handle messages
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'BACKGROUND_TASK') {
-    // Do background work
-    sendResponse({ result: 'done' });
-  }
-  return true;
-});
-```
+1. **Content Script Injection**: When you enable Halloween mode, a content script is injected into the active tab
+2. **Theme Overlay**: CSS variables and decorations are added without modifying the original page
+3. **Sound Management**: Each tab gets a unique audio element that respects visibility state
+4. **Jump Scares**: Random effects trigger every 20 seconds with synchronized sound
+5. **Tab Switching**: Sound automatically pauses/resumes based on tab visibility
 
 ## 🔧 Configuration
 
-### Permissions
+### Sound Settings
+- Toggle sound on/off from the popup
+- Default: OFF (user must opt-in)
+- Volume: 15% for ambient, 50-80% for effects
 
-Edit `manifest.json` to add required permissions:
+### Jump Scare Timing
+- Interval: 20 seconds
+- Cycles through 3 different effects
+- Can be modified in `src/content/themeInjector.ts`
 
-```json
-{
-  "permissions": [
-    "storage",      // Chrome storage API
-    "activeTab",    // Access active tab
-    "scripting"     // Inject scripts
-  ],
-  "host_permissions": [
-    "<all_urls>"    // Access all websites (adjust as needed)
-  ]
-}
-```
+## 📝 Browser Compatibility
 
-### Content Script Matching
+- ✅ Chrome 88+
+- ✅ Edge 88+
+- ✅ Brave
+- ✅ Opera
 
-Control which pages your content script runs on:
+## 🐛 Known Issues
 
-```json
-{
-  "content_scripts": [
-    {
-      "matches": ["https://*.example.com/*"],  // Only example.com
-      "js": ["src/content-script.js"]
-    }
-  ]
-}
-```
-
-## 📚 Key Concepts
-
-### Message Passing
-
-Communication between different parts of the extension:
-
-```typescript
-// From popup to content script
-const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-const response = await chrome.tabs.sendMessage(tab.id!, { type: 'HELLO' });
-
-// From content script to service worker
-const response = await chrome.runtime.sendMessage({ type: 'HELLO' });
-
-// Listening for messages (any component)
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  console.log('Received:', message);
-  sendResponse({ received: true });
-  return true; // Keep channel open for async response
-});
-```
-
-### Storage
-
-Persist data across sessions:
-
-```typescript
-// Save data
-await chrome.storage.local.set({ key: 'value' });
-
-// Retrieve data
-const result = await chrome.storage.local.get(['key']);
-console.log(result.key); // 'value'
-
-// Listen for changes
-chrome.storage.onChanged.addListener((changes, area) => {
-  console.log('Storage changed:', changes);
-});
-```
-
-## 🎨 Styling
-
-This boilerplate uses Tailwind CSS. Customize in `tailwind.config.js`:
-
-```javascript
-export default {
-  theme: {
-    extend: {
-      colors: {
-        primary: '#3b82f6',
-        // Add your colors
-      },
-    },
-  },
-};
-```
-
-## 🧪 Testing
-
-Write tests in `src/**/*.test.ts`:
-
-```typescript
-import { describe, it, expect } from 'vitest';
-
-describe('My Feature', () => {
-  it('should work', () => {
-    expect(true).toBe(true);
-  });
-});
-```
-
-## 📦 Building for Production
-
-```bash
-npm run build
-```
-
-This creates an optimized build in the `dist` folder ready for:
-- Chrome Web Store submission
-- Distribution as unpacked extension
-
-### Creating a ZIP for Chrome Web Store
-
-```bash
-npm run zip
-```
-
-## 🔍 Troubleshooting
-
-### Content script not loading
-- Check `matches` pattern in `manifest.json`
-- Reload the extension in `chrome://extensions/`
-- Refresh the web page
-
-### Popup not updating
-- Hard refresh the popup (right-click → Reload)
-- Check console for errors (right-click popup → Inspect)
-
-### Service worker issues
-- Check service worker console in `chrome://extensions/` → "Inspect views: service worker"
-- Service workers auto-sleep; use `chrome.runtime.onMessage` to wake them
-
-## 📖 Documentation
-
-### Essential Guides
-- 🚀 **[START_HERE.md](./START_HERE.md)** - New? Start here!
-- 📘 **[QUICKSTART.md](./QUICKSTART.md)** - Get started in 5 minutes
-- ✨ **[FEATURES.md](./FEATURES.md)** - See what's included
-- 🔧 **[DEVELOPMENT.md](./DEVELOPMENT.md)** - Development patterns and best practices
-- 💡 **[EXAMPLES.md](./EXAMPLES.md)** - 8+ practical code examples
-- 📚 **[API.md](./API.md)** - Complete API reference
-- 🎨 **[DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)** - Design tokens and usage
-- 🔧 **[TROUBLESHOOTING.md](./TROUBLESHOOTING.md)** - Fix common issues
-- 📁 **[STRUCTURE.md](./STRUCTURE.md)** - Project organization
-- 🤝 **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Contribution guide
-
-## 📖 External Resources
-
-- [Chrome Extension Docs](https://developer.chrome.com/docs/extensions/)
-- [Manifest V3 Migration](https://developer.chrome.com/docs/extensions/mv3/intro/)
-- [Vite Documentation](https://vitejs.dev/)
-- [React Documentation](https://react.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
+- Autoplay policy may block sounds on first page load (click anywhere to start)
+- Some websites with strict CSP may block decorations
 
 ## 🤝 Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-MIT License - See [LICENSE](./LICENSE) for details. Use freely for your projects!
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🎉 Credits
+
+- **Sound Effects**: Royalty-free Halloween sounds
+- **Emojis**: Unicode emoji characters
+- **Fonts**: Google Fonts (Inter, Playfair Display)
+
+## 💖 Made with Love
+
+Created for **Kiroween** - Making the web spookier, one page at a time! 🎃👻
+
+---
+
+**Note**: This is a BETA version. Report issues on GitHub!
