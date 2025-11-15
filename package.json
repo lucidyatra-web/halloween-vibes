@@ -1,24 +1,28 @@
 {
-  "name": "extension-pro",
-  "version": "1.0.0",
-  "description": "Modern Chrome extension boilerplate with premium UI design, React, TypeScript, Vite, and Tailwind CSS",
+  "name": "halloween-vibes",
+  "version": "1.0.0-beta",
+  "description": "Transform any website into a spooky Halloween experience with decorations, sounds, and jump scares!",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "rimraf dist && vite build && node ./scripts/copy-manifest.js",
+    "build": "rimraf dist && vite build && node ./scripts/copy-manifest.js && node ./scripts/inline-content-script.js && node ./scripts/analyze-bundle.js",
+    "build:analyze": "rimraf dist && vite build --mode analyze && node ./scripts/copy-manifest.js && node ./scripts/analyze-bundle.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
+    "test:performance": "node ./scripts/profile-injection.js",
     "preview": "vite preview --port 5174",
     "zip": "node ./scripts/zip-dist.js",
     "generate-icons": "node ./scripts/generate-icons.js"
   },
   "dependencies": {
+    "framer-motion": "^12.23.24",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/chrome": "^0.1.24",
+    "@types/node": "^24.10.1",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "@vitejs/plugin-react": "^4.0.0",
@@ -28,7 +32,9 @@
     "jsdom": "^27.0.1",
     "postcss": "^8.5.6",
     "rimraf": "^3.0.2",
+    "rollup-plugin-visualizer": "^6.0.5",
     "tailwindcss": "^3.4.0",
+    "terser": "^5.44.1",
     "typescript": "^5.0.0",
     "vite": "^5.0.0",
     "vitest": "^4.0.3"

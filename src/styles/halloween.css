@@ -1,0 +1,152 @@
+/* Halloween Theme System - Global Styles */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* CSS Custom Properties */
+:root {
+  /* Color Variables */
+  --halloween-bg-primary: #1B0B2E;
+  --halloween-bg-secondary: #2A1636;
+  --halloween-bg-tertiary: #121212;
+  
+  --halloween-text-primary: #FDE9FF;
+  --halloween-text-secondary: #C9C7C6;
+  
+  --halloween-accent-primary: #FF6A00;
+  --halloween-accent-secondary: #FF3B00;
+  --halloween-accent-success: #7AF59A;
+  
+  /* Typography Variables */
+  --halloween-font-heading: 'Playfair Display', serif;
+  --halloween-font-body: 'Inter', sans-serif;
+  
+  --halloween-font-size-xs: 0.875rem;    /* 14px */
+  --halloween-font-size-sm: 1rem;        /* 16px */
+  --halloween-font-size-md: 1.25rem;     /* 20px */
+  --halloween-font-size-lg: 1.75rem;     /* 28px */
+  --halloween-font-size-xl: 2.5rem;      /* 40px */
+  
+  --halloween-line-height-heading: 1.2;
+  --halloween-line-height-body: 1.6;
+  
+  /* Spacing Variables */
+  --halloween-spacing-xs: 0.5rem;   /* 8px */
+  --halloween-spacing-sm: 0.75rem;  /* 12px */
+  --halloween-spacing-md: 1rem;     /* 16px */
+  --halloween-spacing-lg: 1.5rem;   /* 24px */
+  --halloween-spacing-xl: 2rem;     /* 32px */
+  
+  /* Animation Timing Variables */
+  --halloween-timing-instant: 10ms;
+  --halloween-timing-fast: 150ms;
+  --halloween-timing-normal: 300ms;
+  --halloween-timing-slow: 500ms;
+  
+  --halloween-easing-standard: cubic-bezier(0.22, 0.9, 0.35, 1);
+  --halloween-easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --halloween-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  
+  /* Shadow Variables */
+  --halloween-shadow-glow: 0 0 20px rgba(255, 106, 0, 0.5);
+  --halloween-shadow-glow-strong: 0 0 30px rgba(255, 106, 0, 0.8);
+  --halloween-shadow-poison: 0 0 20px rgba(122, 245, 154, 0.5);
+}
+
+/* Glow Effect Keyframes */
+@keyframes halloween-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 106, 0, 0.7);
+  }
+}
+
+@keyframes halloween-poison-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(122, 245, 154, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(122, 245, 154, 0.7);
+  }
+}
+
+@keyframes halloween-text-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(253, 233, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(253, 233, 255, 0.8);
+  }
+}
+
+/* Utility Classes */
+.halloween-glow-pulse {
+  animation: halloween-glow-pulse 2s ease-in-out infinite;
+}
+
+.halloween-poison-glow {
+  animation: halloween-poison-glow 2s ease-in-out infinite;
+}
+
+.halloween-text-glow {
+  animation: halloween-text-glow 2s ease-in-out infinite;
+}
+
+/* Screen Reader Only - Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus Visible - Enhanced Accessibility */
+*:focus-visible {
+  outline: 2px solid #7AF59A;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Preserve opacity transitions for accessibility */
+  * {
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+}
+
+/* Responsive Design - Breakpoints */
+/* Mobile: 320px - 639px (default) */
+/* Tablet: 640px - 767px */
+/* Desktop: 768px+ */
+
+/* Ensure text remains readable at 200% zoom */
+@media (min-resolution: 2dppx) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --halloween-text-primary: #FFFFFF;
+    --halloween-bg-primary: #000000;
+  }
+}

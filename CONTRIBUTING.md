@@ -1,125 +1,57 @@
-# Contributing Guide
+# Contributing to Halloween Vibes
 
-Thank you for your interest in improving this Chrome Extension Boilerplate!
+Thank you for your interest in contributing! 🎃
 
-## 🎯 Project Goals
+## How to Contribute
 
-This boilerplate aims to be:
-- **Simple**: Easy to understand and get started
-- **Modern**: Using latest tools and best practices
-- **Well-documented**: Clear examples and explanations
-- **Flexible**: Adaptable to various use cases
+1. **Fork the repository**
+2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
+3. **Make your changes**
+4. **Test thoroughly**
+5. **Commit your changes** (`git commit -m 'Add amazing feature'`)
+6. **Push to the branch** (`git push origin feature/amazing-feature`)
+7. **Open a Pull Request**
 
-## 🛠️ Development Setup
-
-```bash
-# Fork and clone the repository
-git clone https://github.com/your-username/chrome-extension-boilerplate.git
-cd chrome-extension-boilerplate
-
-# Install dependencies
-npm install
-
-# Start development
-npm run dev
-```
-
-## 📝 Making Changes
+## Development Guidelines
 
 ### Code Style
-
 - Use TypeScript for type safety
-- Follow existing code formatting
+- Follow existing code formatting (Prettier)
 - Add comments for complex logic
 - Keep functions small and focused
 
-### File Organization
+### Testing
+- Test on multiple websites
+- Verify sound works correctly
+- Check tab switching behavior
+- Ensure no memory leaks
 
-```
-src/
-├── popup/          # React components for popup UI
-├── content/        # Content scripts (page interaction)
-├── background/     # Service worker (background tasks)
-├── shared/         # Shared utilities
-├── types/          # TypeScript types
-└── styles/         # Global styles
-```
+### Performance
+- Keep bundle size under 100KB
+- Optimize animations for 60 FPS
+- Minimize DOM operations
+- Use requestAnimationFrame for updates
 
-### Commit Messages
+## Reporting Issues
 
-Use clear, descriptive commit messages:
-
-```
-✅ Good:
-- "Add dark mode toggle feature"
-- "Fix message passing in content script"
-- "Update documentation for storage API"
-
-❌ Bad:
-- "Update"
-- "Fix bug"
-- "Changes"
-```
-
-## 🧪 Testing
-
-```bash
-# Run tests
-npm test
-
-# Type checking
-npm run typecheck
-
-# Build to verify
-npm run build
-```
-
-## 📚 Documentation
-
-When adding features:
-1. Update relevant .md files
-2. Add code comments
-3. Include usage examples
-4. Update API.md if adding new utilities
-
-## 🐛 Reporting Issues
-
-When reporting bugs, include:
-- Chrome version
+When reporting bugs, please include:
+- Browser version
 - Steps to reproduce
 - Expected vs actual behavior
-- Console errors (if any)
+- Screenshots if applicable
 
-## 💡 Suggesting Features
+## Feature Requests
 
-For feature requests:
+We welcome feature ideas! Please:
+- Check existing issues first
+- Describe the feature clearly
 - Explain the use case
-- Describe expected behavior
-- Consider if it fits the "simple boilerplate" goal
+- Consider implementation complexity
 
-## 🚀 Pull Requests
+## Questions?
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Test thoroughly
-5. Commit your changes
-6. Push to your fork
-7. Open a Pull Request
+Feel free to open an issue for any questions!
 
-### PR Checklist
+---
 
-- [ ] Code follows existing style
-- [ ] Tests pass (`npm test`)
-- [ ] TypeScript compiles (`npm run typecheck`)
-- [ ] Documentation updated
-- [ ] Examples added (if applicable)
-- [ ] Tested in Chrome
-
-## 📄 License
-
-By contributing, you agree that your contributions will be licensed under the MIT License.
-
-## 🙏 Thank You!
-
-Every contribution helps make this boilerplate better for everyone!
+Made with ❤️ for Kiroween
