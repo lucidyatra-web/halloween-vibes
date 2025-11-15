@@ -43,7 +43,7 @@
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/halloween-vibes.git
+git clone https://github.com/lucidyatra-web/halloween-vibes.git
 cd halloween-vibes
 ```
 
